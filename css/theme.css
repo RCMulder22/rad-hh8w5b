@@ -1,0 +1,73 @@
+/* Huisstijl op één plek: kleuren en lettertypes.
+   Pas hier aan zodra de definitieve stijl van de serie bekend is;
+   de rest van de opmaak (style.css) en het rad gebruiken deze waarden. */
+:root {
+  /* Lettertypes. Bewust alleen lettertypes die al op het apparaat staan,
+     zodat het spel ook zonder internet en vanaf de schijf werkt. */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Bahnschrift", "DIN Condensed", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+
+  /* Achtergrond en vlakken */
+  --color-bg: #0d0f14;
+  --color-surface: #171b24;
+  --color-surface-2: #222836;
+  --color-line: #313a4c;
+
+  /* Tekst */
+  --color-text: #f4f6fb;
+  --color-muted: #9aa5b8;
+
+  /* Accent: knoppen, titel, winnaar */
+  --color-accent: #ffd400;
+  --color-accent-text: #14120a;
+
+  /* Resultaatknoppen */
+  --color-fail: #d9363e;
+  --color-done: #23a455;
+  --color-landed: #f2a900;
+  --color-foam: #2f8fe8;
+  --color-dbounce: #8a5cf6;
+  --color-outcome-text: #ffffff;
+  --color-landed-text: #14120a;
+  --color-ndb: #17b9d8;
+  --color-ndb-text: #06222a;
+
+  /* Het grote label bovenin een gemengde ronde: is dit item DB of NDB? */
+  --color-db: #8a5cf6;
+  --color-db-text: #ffffff;
+  --color-ndb: #f4f6fb;
+  --color-ndb-text: #14120a;
+
+  /* Waar je een trick doet, als vloer of freerun / parkour meedoet. */
+  --color-floor: #ff7a1a;
+  --color-floor-text: #14120a;
+  --color-freerun: #19c9b0;
+  --color-freerun-text: #14120a;
+  --color-trampoline: #f4f6fb;
+  --color-trampoline-text: #14120a;
+
+  /* Het rad. Tijdens het spel krijgt het rad tinten van de levelkleur; die
+     kleuren staan bij de levels in data/tricks.js. De vakkleuren hieronder
+     gelden alleen voor een level zonder eigen kleur.
+     Vakkleuren als #rrggbb, gescheiden door komma's; het rad kiest
+     zelf lichte of donkere tekst per vak. Meer of minder kleuren mag. */
+  --wheel-colors: #e63946, #ffb703, #1d9a8a, #3a6ea5, #f3722c, #7b4fc9;
+  --wheel-text-light: #ffffff;
+  --wheel-text-dark: #14120a;
+  --wheel-used: #2b303b;        /* vak dat deze ronde al gevallen is */
+  --wheel-used-text: #717a8c;
+  --wheel-rim: #07080b;
+  --wheel-peg: #ffffff;
+  --wheel-line: rgba(0, 0, 0, 0.35);
+  --wheel-highlight: #ffffff;   /* rand om het aangewezen vak */
+  --wheel-pointer: #ffffff;
+  --wheel-hub: #ffffff;
+  --wheel-hub-text: #14120a;
+  --wheel-tag: #ffffff;         /* label op een vak, bv. "DB" */
+  --wheel-tag-text: #14120a;
+
+  /* Tekst op een vlak in een levelkleur (levelkeuze, naamplaatje). */
+  --level-text: #14120a;
+
+  --radius: 16px;
+}
