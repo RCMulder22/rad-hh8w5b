@@ -113,6 +113,7 @@
       'rules.series.2': 'Je voert {tricks} tricks en {combos} combo\'s uit. Vooraf vink je aan wat mee mag doen.',
       'rules.series.3': 'Elk spel heeft evenveel tricks en combo\'s waar extra punten te halen zijn. Zo kan iedereen even hoog eindigen.',
       'rules.series.4': 'Op elk rad mogen minstens {foam} tricks naar de foam pit of de airbag.',
+      'rules.series.5': 'Hype combo: los van het rad verzin je zelf één combo en doe je die. Daar krijg je apart punten voor, die bij je eindscore opgeteld worden.',
 
       'rules.multi.title': 'Multiplayer',
       'rules.multi.1': 'Met {min} tot {max} spelers, ieder in zijn eigen level.',

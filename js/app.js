@@ -593,7 +593,7 @@
         el('div', { 'class': 'rules-terms' }, placeTerms),
         bullets('rules.places.', 3)
       ]),
-      card('rules.series.title', [bullets('rules.series.', 4)]),
+      card('rules.series.title', [bullets('rules.series.', 5)]),
       card('rules.multi.title', [bullets('rules.multi.', 4)]),
       card('rules.infinity.title', [bullets('rules.infinity.', 4)]),
       card('rules.attempts.title', [
@@ -1235,14 +1235,15 @@
   // Zet het rad van de speler die aan de beurt is in beeld. Is dat een ander
   // rad dan er stond (nieuwe ronde, of een speler van een ander level), dan
   // wordt het opnieuw opgebouwd in de kleur van dat level. Grijs is wat deze
-  // speler deze ronde niet meer kan krijgen. Geeft terug of het rad wisselde.
+  // speler deze ronde al gehad heeft. (Vakken die het rad in de serie overslaat
+  // omdat een groep vol is, blijven er gewoon uitzien als een vak.) Geeft terug of het rad wisselde.
   function showWheelForTurn() {
     var game = session.game;
     var state = game.state;
     var levelId = game.currentPlayer().categoryId;
     var level = category(levelId);
     var key = state.roundIndex + ':' + levelId;
-    var blocked = game.blockedFor(state.turn);
+    var blocked = game.playedFor(state.turn);
     if (play.wheelKey === key) {
       play.wheel.setUsed(blocked);
       play.wheel.setHighlight(null);

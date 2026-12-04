@@ -695,25 +695,33 @@
     }
 
     // Welke vakken kan deze speler deze ronde niet meer krijgen (op het rad van zijn level)?
-    function blockedFor(player) {
+    // Welke vakken deze speler deze ronde al gehad heeft (of, als een gevallen
+    // vak voor iedereen wegvalt, die iemand al had). Die staan grijs op het rad.
+    function playedFor(player) {
       var wheel = state.wheels[players[player].categoryId];
       var own = wheel.items.map(function (item, index) { return wheel.takenBy[index].indexOf(player) !== -1; });
-      // De serie: heeft de speler van een groep (bv. tricks zonder bonus, of
-      // tricks met landingsbonus) zijn aantal gehad, dan vallen de andere
-      // vakken van die groep af.
-      if (wheel.groupQuota) {
-        var had = {};
-        wheel.items.forEach(function (item, index) {
-          if (own[index]) { had[wheel.groupOf[index]] = (had[wheel.groupOf[index]] || 0) + 1; }
-        });
-        own = wheel.items.map(function (item, index) {
-          return own[index] || (had[wheel.groupOf[index]] || 0) >= (wheel.groupQuota[wheel.groupOf[index]] || 0);
-        });
-      }
       if (!blockForEveryone) { return own; }
       var all = wheel.items.map(function (item, index) { return wheel.takenBy[index].length > 0; });
       // Is het rad voor iedereen op, dan telt alleen nog wat de speler zelf al had.
       return all.indexOf(false) === -1 ? own : all;
+    }
+
+    // Welke vakken het rad voor deze speler overslaat: wat hij al gehad heeft,
+    // en in de serie ook de vakken van een groep (bv. tricks zonder bonus, of
+    // tricks met landingsbonus) waarvan hij zijn aantal al gehad heeft. Die
+    // laatste blijven er op het rad gewoon uitzien als een vak (het rad
+    // moet lijken alsof het nog op meer kan stoppen); alleen landt het er niet.
+    function blockedFor(player) {
+      var wheel = state.wheels[players[player].categoryId];
+      var played = playedFor(player);
+      if (!wheel.groupQuota) { return played; }
+      var had = {};
+      wheel.items.forEach(function (item, index) {
+        if (wheel.takenBy[index].indexOf(player) !== -1) { had[wheel.groupOf[index]] = (had[wheel.groupOf[index]] || 0) + 1; }
+      });
+      return wheel.items.map(function (item, index) {
+        return played[index] || (had[wheel.groupOf[index]] || 0) >= (wheel.groupQuota[wheel.groupOf[index]] || 0);
+      });
     }
 
     // Wijst willekeurig een vak aan voor de speler die aan de beurt is.
@@ -865,6 +873,7 @@
       lastEntry: lastEntry,
       currentItem: currentItem,
       blockedFor: blockedFor,
+      playedFor: playedFor,
       outcomesFor: function (item) { return outcomesFor(item, scoring); },
       currentPlayer: function () { return players[state.turn]; },
       currentRound: function () { return rounds[state.roundIndex] || null; },
