@@ -186,10 +186,12 @@
   // totaal voor krijgt, en bij bonus of aftrek ook het verschil met "Gehaald"
   // ("5 minder", "5 extra"), zodat aftrek niet als bonus gelezen wordt.
   // `onPick` krijgt de sleutel van het resultaat.
-  function outcomeParts(o, basePoints) {
+  // `labelKey`: een andere naam op de knop dan die van het resultaat (bij het
+  // vinkje double bounce staat er bv. "Geland" op de knop voor 'landed-db').
+  function outcomeParts(o, basePoints, labelKey) {
     var diff = o.key === 'fail' || o.key === 'done' ? 0 : o.points - basePoints;
     return [
-      el('span', { 'class': 'outcome-label', text: outcomeLabel(o.key) }),
+      el('span', { 'class': 'outcome-label', text: outcomeLabel(labelKey || o.key) }),
       el('span', { 'class': 'outcome-points' }, [
         String(o.points),
         el('small', { text: ' ' + (o.points === 1 ? t('outcome.unit.one') : t('outcome.unit')) })
@@ -198,12 +200,50 @@
     ];
   }
 
+  // De kleur van een resultaat: met double bounce de kleur van double bounce.
+  function outcomeColor(key) { return /-db$/.test(key) ? 'dbounce' : key; }
+
+  // Stand van het vinkje "met double bounce" voor het item dat nu aan de
+  // beurt is; bij een nieuwe draai staat het weer uit.
+  var dbState = { id: null, on: false };
+
+  // De resultaatknoppen van een item. Kan een trick met double bounce en
+  // daarnaast geland of naar de foam pit, dan staat er een vinkje boven de
+  // knoppen: aan = de knoppen rekenen met double bounce.
+  //   currentKey  bij corrigeren: het resultaat dat er nu staat
   function outcomeButtons(item, onPick, currentKey) {
-    return el('div', { 'class': 'outcomes' }, session.game.outcomesFor(item).map(function (o) {
-      return button(outcomeParts(o, item.points),
-        'btn-outcome outcome-' + o.key + (currentKey === o.key ? ' is-current' : ''), function () { onPick(o.key); },
+    var all = session.game.outcomesFor(item);
+    function make(o, labelKey) {
+      return button(outcomeParts(o, item.points, labelKey),
+        'btn-outcome outcome-' + outcomeColor(o.key) + (currentKey === o.key ? ' is-current' : ''), function () { onPick(o.key); },
       { 'data-outcome': o.key });
-    }));
+    }
+    if (!Game.dbToggle(all)) {
+      return el('div', { 'class': 'outcomes' }, all.map(function (o) { return make(o); }));
+    }
+
+    var state;
+    if (currentKey !== undefined) {
+      var isDb = all.some(function (o) { return o.key === currentKey && o.db; });
+      state = { on: isDb };
+    } else {
+      if (dbState.id !== item.id) { dbState = { id: item.id, on: false }; }
+      state = dbState;
+    }
+    var holder = el('div', { 'class': 'outcomes-db' });
+    function draw() {
+      holder.innerHTML = '';
+      holder.appendChild(toggle('db-toggle', state.on, t('play.dbToggle'), t('play.dbToggle.sub'), function () {
+        state.on = !state.on;
+        draw();
+      }));
+      var shown = all.filter(function (o) { return o.key === 'fail' || !!o.db === state.on; });
+      holder.appendChild(el('div', { 'class': 'outcomes' + (state.on ? ' is-db' : '') }, shown.map(function (o) {
+        return make(o, o.db ? o.base : null);
+      })));
+    }
+    draw();
+    return holder;
   }
 
   // Na een correctie: meestal alleen het scherm bijwerken. In Infinity kan een
@@ -462,7 +502,9 @@
     // Een voorbeelditem waarbij elke knop mag: zo tonen de tegels wat de
     // knoppen met de instellingen van dit apparaat opleveren.
     var sample = { name: '', bounce: 'ndb', points: points, landingBonus: true, foamPenalty: true, doubleBouncePenalty: true };
-    var outcomes = Game.outcomesFor(sample, scoringFor(true));
+    // De varianten met double bounce (geland, foam pit) staan er niet los bij:
+    // de tekst bij double bounce legt ze uit.
+    var outcomes = Game.outcomesFor(sample, scoringFor(true)).filter(function (o) { return !o.db || o.base === 'done'; });
     // De bonus voor een DB-combo zonder double bounce hoort erbij, na "Geland".
     var sampleDb = dbSample(points);
     if (sampleDb) {
@@ -1388,6 +1430,7 @@
     if (!play || play.phase !== 'ready' || play.locked || game.state.phase !== 'ready') { return; }
     APP.Sound.unlock();
     var index = game.spin();
+    dbState = { id: null, on: false };
     play.phase = 'spinning';
     play.wheel.setHighlight(null);
     updatePlay();
@@ -1482,7 +1525,7 @@
     var state = game.state;
     var rows = state.log.filter(function (entry) { return entry.player === player; }).map(function (entry) {
       var round = state.rounds[entry.roundIndex];
-      return el('li', { 'class': 'result-row result-' + entry.outcome }, [
+      return el('li', { 'class': 'result-row result-' + outcomeColor(entry.outcome) }, [
         el('span', { 'class': 'result-main' }, [
           el('span', { 'class': 'result-item', text: entry.item.name }),
           // De serie heeft één rad: daar zegt de ronde niets.

@@ -106,12 +106,12 @@
       landed:  { mode: 'fixed', fixed: 5, times: 2 },      // 5 punten erbij
       ndb:     { mode: 'fixed', fixed: 4, times: 2 },      // 4 punten erbij
       foam:    { mode: 'part',  part: 0.5, fixed: 5 },     // de helft
-      dbounce: { mode: 'fixed', part: 0.5, fixed: 6 }      // 6 punten eraf
+      dbounce: { mode: 'part',  part: 0.4, fixed: 6 }      // 40% van de punten
     },
 
     // Waaruit je in het instellingenscherm kunt kiezen.
     adjustmentChoices: {
-      part: [0.5, 0.25],    // de helft, een kwart
+      part: [0.5, 0.4, 0.25],   // de helft, 40%, een kwart
       times: [2, 3],        // dubbele, driedubbele punten
       maxFixed: 50
     },
@@ -180,7 +180,7 @@
     // Onder deze naam staan de instellingen in de opslag van de browser.
     // Een nieuw nummer laat elk apparaat opnieuw met de standaardwaarden
     // beginnen (v2: nieuwe standaard voor double bounce).
-    storageKey: 'rad.instellingen.v2'
+    storageKey: 'rad.instellingen.v3'
   };
 
   // Testhulp: index.html?snel laat het rad in een seconde uitdraaien.

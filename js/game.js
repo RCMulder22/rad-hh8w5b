@@ -334,6 +334,16 @@
 
   /* De knoppen die bij een item horen, met wat ze opleveren.
      scoring: { adjustments: { landed, foam, dbounce, ndb }, allowDoubleBounce, ndbBonusFor } */
+  /* Elke knop heeft een `key` en de punten. Met double bounce gedaan is een
+     aanpassing op een ander resultaat: 'dbounce' is gehaald met double
+     bounce, 'landed-db' en 'foam-db' zijn geland en foam pit met double
+     bounce. Die hebben `db: true` en `base` (het resultaat zonder double
+     bounce). De aftrek voor double bounce gaat over de punten van dat
+     resultaat (bij "deel van de punten": geland 15 wordt 6), en wie hem
+     gehaald heeft houdt altijd minstens 1 punt.
+     Staat bij een trick naast double bounce ook geland of foam pit, dan
+     toont het spel een vinkje "met double bounce" in plaats van een losse
+     knop (zie `dbToggle`). */
   function outcomesFor(item, scoring) {
     var adj = scoring.adjustments;
     var list = [
@@ -347,7 +357,11 @@
       list.push({ key: 'foam', points: withPenalty(item.points, item.foamPenalty, adj.foam) });
     }
     if (scoring.allowDoubleBounce && item.bounce === 'ndb' && item.doubleBouncePenalty !== null) {
-      list.push({ key: 'dbounce', points: withPenalty(item.points, item.doubleBouncePenalty, adj.dbounce) });
+      var db = function (points) { return Math.max(1, withPenalty(points, item.doubleBouncePenalty, adj.dbounce)); };
+      list.slice().forEach(function (o) {
+        if (o.key === 'fail') { return; }
+        list.push({ key: o.key === 'done' ? 'dbounce' : o.key + '-db', points: db(o.points), db: true, base: o.key });
+      });
     }
     // Het omgekeerde: een item dat voor double bounce bedoeld is, zonder
     // gedaan. Dat is moeilijker en levert een bonus op. `ndbBonusFor` zegt
@@ -356,6 +370,13 @@
       list.push({ key: 'ndb', points: withBonus(item.points, true, adj.ndb) });
     }
     return list;
+  }
+
+  // Krijgt deze lijst knoppen een vinkje "met double bounce"? Alleen als er
+  // naast gehaald nog een resultaat met double bounce kan (geland of foam
+  // pit); anders is "Met double bounce gedaan" gewoon een losse knop.
+  function dbToggle(outcomes) {
+    return outcomes.some(function (o) { return o.db && o.base !== 'done'; });
   }
 
   function pointsFor(item, outcomeKey, scoring) {
@@ -864,6 +885,7 @@
     seriesPlan: seriesPlan,
     bonusClass: bonusClass,
     outcomesFor: outcomesFor,
+    dbToggle: dbToggle,
     pointsFor: pointsFor,
     fitSettings: fitSettings,
     create: createGame

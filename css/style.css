@@ -431,6 +431,10 @@ h1, h2, h3, p { margin: 0; }
 
 .outcomes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .outcomes > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* Het vinkje double bounce boven de knoppen. */
+.outcomes-db { display: grid; gap: 10px; }
+.outcomes-db .btn-toggle.is-on { border-color: var(--color-dbounce); }
+.outcomes-db .btn-toggle.is-on .check { background: var(--color-dbounce); border-color: var(--color-dbounce); color: #fff; }
 .btn-outcome {
   display: flex;
   flex-direction: column;

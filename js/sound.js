@@ -286,7 +286,9 @@
 
     // Het geluidje bij een resultaat: 'done', 'fail', 'landed', 'ndb', 'foam' of 'dbounce'.
     result: function (outcomeKey) {
-      if (RESULTS[outcomeKey]) { RESULTS[outcomeKey](); }
+      // Met double bounce (geland of foam pit) klinkt als foam pit: gehaald, voor minder.
+      var play = RESULTS[outcomeKey] || (/-db$/.test(outcomeKey) ? RESULTS.foam : null);
+      if (play) { play(); }
     },
 
     // Is er achtergrondmuziek om af te spelen?

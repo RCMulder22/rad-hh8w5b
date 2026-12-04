@@ -84,7 +84,7 @@
       'rules.points.foam.t': 'Gedaan naar de foam pit of de airbag',
       'rules.points.foam.b': 'Dat is makkelijker en veiliger, dus je krijgt minder punten. Alleen bij tricks waar het mag.',
       'rules.points.dbounce.t': 'Een NDB-trick, toch met double bounce gedaan',
-      'rules.points.dbounce.b': 'Minder punten. Alleen bij tricks waar het mag, en alleen als double bounce bij het instellen is toegestaan.',
+      'rules.points.dbounce.b': 'Minder punten. Kan de trick ook geland of naar de foam pit, dan zet je een vinkje en tellen die knoppen ook minder. Alleen bij tricks waar het mag.',
       'rules.points.note': 'Hoeveel extra of minder? Dat stel je in bij Instellingen op het startscherm. De bedragen hierboven volgen de instellingen van dit apparaat.',
 
       'rules.terms.title': 'Tricks, combo\'s en double bounce',
@@ -285,6 +285,10 @@
       'play.spin.trick': 'Trick {n} van {total}',
       'play.spin.combo': 'Combo {n} van {total}',
       'play.spin.any': 'Draai {n} van {total}',
+      // Het vinkje boven de knoppen, bij een trick die met double bounce mag
+      // en daarnaast geland of naar de foam pit kan.
+      'play.dbToggle': 'Met double bounce gedaan',
+      'play.dbToggle.sub': 'Vink aan en tik dan het resultaat aan. De knoppen tellen dan minder.',
       'play.tag.combo': 'COMBO',
       'play.tag.dbcombo': 'DB-COMBO',
       // De serie: de voortgang bovenin, "Tricks 3/10 · Combo's 1/5".
@@ -338,6 +342,8 @@
       'outcome.ndb': 'NDB uitgevoerd',
       'outcome.foam': 'Foam pit / airbag',
       'outcome.dbounce': 'Met double bounce gedaan',
+      'outcome.landed-db': 'Geland, met double bounce',
+      'outcome.foam-db': 'Foam pit / airbag, met double bounce',
       // Op de knop: het totaal dat je krijgt, en het verschil met "Gehaald".
       'outcome.unit': 'punten',
       'outcome.unit.one': 'punt',
